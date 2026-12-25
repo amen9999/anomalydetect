@@ -1,6 +1,6 @@
 Django~=5.2.20
-djangorestframework~=3.18.3
-django-cors-headers~=4.9.0
-django-filter~=26.2
-graphene-django~=3.2.3
+elasticsearch~=9.5
 python-dotenv~=1.2
+scikit-learn~=1.10.0
+torch~=2.16.0
+transformers~=5.27.1

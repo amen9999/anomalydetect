@@ -6,8 +6,8 @@ venv/
 
 # Local settings and data
 .env
-db.sqlite3
-/staticfiles/
+django_logs.log
+/trained_models/
 
 # Editors
 .idea/
