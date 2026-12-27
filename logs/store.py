@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from functools import lru_cache
 
 from django.conf import settings
-from elasticsearch import Elasticsearch, helpers
+from elasticsearch import BadRequestError, Elasticsearch, helpers
 
 LOGS_INDEX = 'logs'
 ANOMALIES_INDEX = 'anomalies'
@@ -41,11 +41,16 @@ def client():
 def create_indices():
     for index, properties in MAPPINGS.items():
         if not client().indices.exists(index=index):
-            client().indices.create(
-                index=index,
-                mappings={'properties': properties},
-                settings={'number_of_replicas': 0},
-            )
+            try:
+                client().indices.create(
+                    index=index,
+                    mappings={'properties': properties},
+                    settings={'number_of_replicas': 0},
+                )
+            except BadRequestError as error:
+                # Another request created the index just after the check above
+                if error.error != 'resource_already_exists_exception':
+                    raise
 
 
 def severity(score):

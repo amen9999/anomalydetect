@@ -3,6 +3,7 @@
 They only run when FULL_STACK_TESTS=1. They use their own indices, so your logs are not touched.
 """
 import os
+from concurrent.futures import ThreadPoolExecutor
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,6 +15,7 @@ from django.core.management import call_command
 from django.test import SimpleTestCase
 
 from logs import store
+from logs.detection import embeddings
 
 from . import demo_logs
 
@@ -60,6 +62,18 @@ class FullStackTests(SimpleTestCase):
         [anomaly] = store.recent_anomalies()
         self.assertEqual(anomaly['message'], demo_logs.ERROR.strip())
         self.assertContains(self.client.get('/'), 'Score: 0.52')
+
+    def test_first_logs_sent_at_the_same_time(self):
+        """BERT is loaded once and every log is stored, even before the indices exist."""
+        from transformers import AutoModel
+
+        embeddings._load_model.cache_clear()
+        with patch.object(AutoModel, 'from_pretrained', wraps=AutoModel.from_pretrained) as load:
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                results = list(pool.map(lambda number: self.add(f'User {number} logged in', 'INFO'), range(4)))
+        self.assertEqual([result['success'] for result in results], [True] * 4)
+        self.assertEqual(len(store.newest_logs()), 4)
+        load.assert_called_once()
 
     def test_import_train_and_detect(self):
         samples = settings.BASE_DIR / 'sample_data'
