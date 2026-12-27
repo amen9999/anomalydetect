@@ -1,0 +1,12 @@
+[Mon Apr 28 09:00:17 2025] [info] "GET /products/ HTTP/1.1" 200 5120
+[Mon Apr 28 09:01:08 2025] [info] User lina logged in successfully
+[Mon Apr 28 09:02:08 2025] [error] OperationalError: could not connect to server: Connection refused. Is the server running on host "db" and accepting TCP/IP connections on port 5432?
+[Mon Apr 28 09:02:49 2025] [info] Order 4821 created by omar
+[Mon Apr 28 09:03:44 2025] [warning] Invalid HTTP_HOST header: '169.254.169.254'. You may need to add '169.254.169.254' to ALLOWED_HOSTS.
+[Mon Apr 28 09:04:25 2025] [info] "GET /cart/ HTTP/1.1" 200 2210
+[Mon Apr 28 09:04:58 2025] [critical] Out of memory: killed process 2817 (gunicorn) total-vm:4183920kB, anon-rss:3911204kB
+[Mon Apr 28 09:05:54 2025] [info] User karim logged out
+[Mon Apr 28 09:06:45 2025] [error] Traceback (most recent call last): File "/app/orders/views.py", line 88, in checkout KeyError: 'payment_method'
+[Mon Apr 28 09:07:34 2025] [notice] Cache refreshed in 41 ms
+[Mon Apr 28 09:08:33 2025] [warning] "GET /products/?id=1%27%20UNION%20SELECT%20username,password%20FROM%20auth_user-- HTTP/1.1" 400 154
+[Mon Apr 28 09:09:39 2025] [info] "GET /static/app.css HTTP/1.1" 200 1804

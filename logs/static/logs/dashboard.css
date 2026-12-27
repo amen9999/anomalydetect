@@ -1,0 +1,14 @@
+.anomaly {
+  border: 1px solid var(--bs-border-color);
+  border-left: 4px solid var(--bs-danger);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
+.anomaly + .anomaly {
+  margin-top: 0.75rem;
+}
+
+.anomaly p {
+  overflow-wrap: anywhere;
+}

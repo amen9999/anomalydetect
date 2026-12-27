@@ -1,0 +1,8 @@
+Django~=5.2.20
+elasticsearch~=9.5
+joblib~=1.6.0
+numpy~=2.5.5
+python-dotenv~=1.2
+scikit-learn~=1.10.0
+torch~=2.16.0
+transformers~=5.27.1
