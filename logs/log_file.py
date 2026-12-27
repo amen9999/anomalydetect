@@ -1,4 +1,5 @@
 """Read a log file, one log per line."""
+
 import hashlib
 import re
 

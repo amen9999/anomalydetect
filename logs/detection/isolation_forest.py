@@ -1,4 +1,5 @@
 """Train an Isolation Forest on BERT vectors, then use it to check new logs."""
+
 import joblib
 import numpy as np
 from django.conf import settings
@@ -34,4 +35,4 @@ def predict(forest, embeddings):
     """Return (score, is_anomaly) for each vector. Scores go from 0 to 1, higher is stranger."""
     vectors = np.asarray(embeddings)
     scores = -forest.score_samples(vectors)
-    return [(float(score), bool(label == -1)) for score, label in zip(scores, forest.predict(vectors))]
+    return [(float(score), bool(label == -1)) for score, label in zip(scores, forest.predict(vectors), strict=True)]

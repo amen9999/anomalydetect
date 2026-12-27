@@ -2,6 +2,7 @@
 
 They only run when FULL_STACK_TESTS=1. They use their own indices, so your logs are not touched.
 """
+
 import os
 from concurrent.futures import ThreadPoolExecutor
 from io import StringIO

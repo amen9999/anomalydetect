@@ -4,7 +4,7 @@
 
 A Django app that finds unusual messages in logs. A pre-trained BERT model turns each log into a vector, which is compared with the recent logs and checked by an Isolation Forest. Logs and anomalies are stored in Elasticsearch and explored in Kibana.
 
-This was an academic team project. The code was rebuilt from the slides and screenshots of our 2025 demo, and the tests check that it still gives the demo's scores.
+This was an academic team project. The code was rebuilt from the slides and screenshots of our April 2025 demo, and the tests check that it still gives the demo's scores.
 
 ![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.16-EE4C2C?logo=pytorch&logoColor=white)
@@ -28,7 +28,11 @@ There are two ways to detect anomalies:
 | **Compares with** | The last 10 logs, and a list of keywords | All the logs it was trained on (up to 10,000) |
 | **Good at** | Clear errors, right away | Messages that look unlike the usual ones, even without a keyword |
 
-![The web page, with the form to add a log and two recent anomalies](docs/images/dashboard.png)
+## Demo
+
+The screenshots in this README come from the original demo of April 2025. The page and the scores are the same in this version, except for small visual details.
+
+![The web page after adding a log with two errors: a popup says that an anomaly was detected, with a score of 0.52](docs/images/demo-anomaly.png)
 
 ## How the live score works
 
@@ -50,7 +54,9 @@ These are the three logs of the demo, added in this order to an empty index:
 | An error, then "session successfully started" | 0.16 | 0.0 | 0.07 | Normal |
 | Two errors that were not handled | 0.25 | 0.7 | 0.52 | **Anomaly** |
 
-The terminal shows the full calculation for each log.
+The terminal shows the full calculation for each log. This is the third one:
+
+![The terminal output for the third log: similarity 0.75, keyword score 0.7, final score 0.52, anomaly true](docs/images/demo-score.png)
 
 ## Run it locally
 
@@ -104,7 +110,9 @@ With the sample files, it finds 3 or 4 of the 5 unusual lines, depending on the 
 
 Open <http://localhost:5601>, go to **Discover**, and create a data view for the `anomalies` index with `detection_time` as the time field. Do the same for `logs` with `timestamp`.
 
-![The anomalies index in Kibana, with the score, severity and detection method of each anomaly](docs/images/kibana.png)
+Each anomaly has its score, severity, detection time and method, and the id of the original log. In the original demo, the two indices held 800 logs and 320 anomalies:
+
+![Kibana's index management page, with the anomalies and logs indices](docs/images/demo-kibana.png)
 
 ## Tests
 
@@ -113,6 +121,8 @@ python manage.py test
 ```
 
 These tests are fast and need neither BERT nor Elasticsearch. To also run the full app with both, set `FULL_STACK_TESTS=1` first. GitHub Actions runs everything on each push, including the check of the demo's scores.
+
+The code style is checked with Ruff: `pip install -r requirements-dev.txt`, then `ruff check .` and `ruff format .`
 
 ## Project structure
 
@@ -131,6 +141,8 @@ logs/
 └── tests/
 sample_data/                made-up logs to try the Isolation Forest
 docker-compose.yml          Elasticsearch and Kibana
+.github/workflows/ci.yml    automatic checks
+docs/images/                diagram and screenshots
 ```
 
 ## Limitations

@@ -57,8 +57,10 @@ def add_log(request):
         return JsonResponse({'success': False, 'error': 'Elasticsearch is not available.'}, status=503)
 
     logger.info('\n=== Log Processing Complete ===\n')
-    return JsonResponse({
-        'success': True,
-        'is_anomaly': result.is_anomaly,
-        'anomaly_score': result.score,
-    })
+    return JsonResponse(
+        {
+            'success': True,
+            'is_anomaly': result.is_anomaly,
+            'anomaly_score': result.score,
+        }
+    )

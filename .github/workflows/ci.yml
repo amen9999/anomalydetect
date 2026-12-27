@@ -8,6 +8,18 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Code style
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install "$(grep ruff requirements-dev.txt)"
+      - run: ruff check .
+      - run: ruff format --check .
+
   tests:
     name: Tests with BERT and Elasticsearch
     runs-on: ubuntu-latest

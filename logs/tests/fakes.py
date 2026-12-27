@@ -24,15 +24,18 @@ class FakeStore:
         return str(len(self.logs))
 
     def add_anomaly(self, log_id, log, score, method):
-        self.anomalies.insert(0, {
-            'detection_time': '2025-04-28T09:07:08+00:00',
-            'detection_method': method,
-            'anomaly_score': score,
-            'original_id': log_id,
-            'message': log['message'],
-            'source': log['source'],
-            'log_level': log['level'],
-        })
+        self.anomalies.insert(
+            0,
+            {
+                'detection_time': '2025-04-28T09:07:08+00:00',
+                'detection_method': method,
+                'anomaly_score': score,
+                'original_id': log_id,
+                'message': log['message'],
+                'source': log['source'],
+                'log_level': log['level'],
+            },
+        )
 
     def recent_anomalies(self, size=10):
         return self.anomalies[:size]

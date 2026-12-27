@@ -1,4 +1,5 @@
 """Turn log messages into vectors with a pre-trained BERT model."""
+
 from functools import lru_cache
 from threading import Lock
 

@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+# Errors, unused code, import order, common bugs, outdated syntax and Django mistakes
+select = ["E", "F", "I", "B", "UP", "DJ"]

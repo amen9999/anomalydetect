@@ -1,4 +1,5 @@
 """Score one log as it arrives, from its similarity with recent logs and its keywords."""
+
 import logging
 import re
 from dataclasses import dataclass

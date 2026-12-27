@@ -11,7 +11,7 @@ class Command(BaseCommand):
         try:
             forest, trained_until = isolation_forest.load()
         except isolation_forest.ModelNotTrained:
-            raise CommandError('There is no trained model yet. Run "python manage.py train_model" first.')
+            raise CommandError('There is no trained model yet. Run "python manage.py train_model" first.') from None
 
         logs = store.newest_logs(after=trained_until)
         if not logs:
@@ -20,9 +20,9 @@ class Command(BaseCommand):
 
         found = 0
         results = isolation_forest.predict(forest, [log['embedding'] for log in logs])
-        for log, (score, is_anomaly) in zip(logs, results):
+        for log, (score, is_anomaly) in zip(logs, results, strict=True):
             if is_anomaly:
                 found += 1
                 store.add_anomaly(log['id'], log, score, 'isolation_forest')
-                self.stdout.write(f"{score:.2f}  {log['message'][:100]}")
+                self.stdout.write(f'{score:.2f}  {log["message"][:100]}')
         self.stdout.write(f'{len(logs)} new logs checked, anomalies found: {found}.')

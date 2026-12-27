@@ -1,5 +1,6 @@
 """Read and write the two Elasticsearch indices: every log, and the detected anomalies."""
-from datetime import datetime, timezone
+
+from datetime import UTC, datetime
 from functools import lru_cache
 
 from django.conf import settings
@@ -62,7 +63,7 @@ def severity(score):
 
 
 def _now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def add_log(message, source, level, embedding):
@@ -79,16 +80,13 @@ def add_log(message, source, level, embedding):
 
 def import_logs(logs):
     """Store many logs. Each one has its own id, so importing a file again adds no duplicates."""
-    actions = (
-        {'_op_type': 'create', '_index': LOGS_INDEX, 'timestamp': _now(), **log}
-        for log in logs
-    )
+    actions = ({'_op_type': 'create', '_index': LOGS_INDEX, 'timestamp': _now(), **log} for log in logs)
     added = 0
     for ok, item in helpers.streaming_bulk(client(), actions, raise_on_error=False):
         if ok:
             added += 1
         elif item['create']['status'] != 409:  # 409: already imported
-            raise RuntimeError(f"Elasticsearch refused a log: {item['create']['error']}")
+            raise RuntimeError(f'Elasticsearch refused a log: {item["create"]["error"]}')
     client().indices.refresh(index=LOGS_INDEX)
     return added
 
